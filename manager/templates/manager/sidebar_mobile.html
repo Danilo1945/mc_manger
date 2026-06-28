@@ -1,0 +1,38 @@
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="sidebarCanvas">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title"><i class="bi bi-minecraft">⛏</i> MC Manager</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-2">
+        <div class="nav flex-column nav-pills" id="mobileNav">
+            <a href="{% url 'dashboard' %}#dashboard" class="nav-link sidebar-link" data-section="dashboard">
+                <i class="bi bi-house-door me-2"></i>Dashboard
+            </a>
+            <a href="{% url 'dashboard' %}#config" class="nav-link sidebar-link" data-section="config">
+                <i class="bi bi-sliders me-2"></i>Configuración
+            </a>
+            <a href="{% url 'dashboard' %}#worlds" class="nav-link sidebar-link" data-section="worlds">
+                <i class="bi bi-globe me-2"></i>Mundos
+            </a>
+            <a href="{% url 'dashboard' %}#backups" class="nav-link sidebar-link" data-section="backups">
+                <i class="bi bi-archive me-2"></i>Backups
+            </a>
+            <a href="{% url 'dashboard' %}#console" class="nav-link sidebar-link" data-section="console">
+                <i class="bi bi-terminal me-2"></i>Consola
+            </a>
+            <a href="{% url 'dashboard' %}#files" class="nav-link sidebar-link" data-section="files">
+                <i class="bi bi-folder me-2"></i>Archivos
+            </a>
+            <a href="{% url 'dashboard' %}#addons" class="nav-link sidebar-link" data-section="addons">
+                <i class="bi bi-puzzle me-2"></i>Mods y Texturas
+            </a>
+            <a href="{% url 'dashboard' %}#store" class="nav-link sidebar-link" data-section="store">
+                <i class="bi bi-shop me-2"></i>Tienda
+            </a>
+            <hr>
+            <a href="{% url 'profile' %}" class="nav-link sidebar-link">
+                <i class="bi bi-gear me-2"></i>Ajustes
+            </a>
+        </div>
+    </div>
+</div>

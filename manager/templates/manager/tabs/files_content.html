@@ -1,0 +1,68 @@
+<div class="card border-0 shadow-sm mb-4" id="section-files" style="display: none;">
+    <div class="card-header bg-transparent border-0 pt-4 pb-0">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <h4 class="mb-0"><i class="bi bi-folder me-2 text-success"></i>Explorador de archivos</h4>
+            
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-success btn-sm" onclick="createFolder()">
+                    <i class="bi bi-folder-plus me-1"></i>Nueva carpeta
+                </button>
+                <label class="btn btn-success btn-sm mb-0">
+                    <i class="bi bi-upload me-1"></i>Subir archivo
+                    <input type="file" id="fileUploadInput" class="d-none" onchange="uploadFile()">
+                </label>
+                <div class="spinner-border spinner-border-sm text-success d-none" id="filesUploadSpinner" role="status"></div>
+            </div>
+        </div>
+        
+        <nav aria-label="breadcrumb" class="mt-3">
+            <ol class="breadcrumb bg-dark p-2 px-3 rounded-pill mb-0 border" id="filesBreadcrumb" style="font-size: 0.9rem;">
+                <li class="breadcrumb-item active">Raíz (/data)</li>
+            </ol>
+        </nav>
+    </div>
+    
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th style="width: 120px;">Tamaño</th>
+                        <th style="width: 200px;">Modificado</th>
+                        <th style="width: 140px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="filesBody">
+                    <tr>
+                        <td colspan="4" class="text-center text-secondary py-4">
+                            <i class="bi bi-folder display-6 d-block mb-2 text-secondary-emphasis"></i>
+                            Cargando archivos...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Editor de archivos web -->
+<div class="modal fade" id="fileEditorModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header border-bottom border-secondary-subtle">
+                <h5 class="modal-title" id="fileEditorTitle"><i class="bi bi-pencil-square me-2 text-primary"></i>Editar Archivo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0">
+                <textarea class="form-control border-0 font-monospace bg-dark text-light p-3" id="fileEditorTextarea" rows="20" style="resize: vertical; font-size: 0.9rem; outline: none; border-radius: 0;"></textarea>
+            </div>
+            <div class="modal-footer border-top border-secondary-subtle">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="fileEditorSaveBtn" onclick="saveEditedFile()">
+                    <i class="bi bi-floppy me-1"></i>Guardar cambios
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

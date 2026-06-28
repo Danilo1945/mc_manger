@@ -1,0 +1,34 @@
+<div class="tab-pane fade" id="tab-network">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="server_port" value="{{ config.server_port }}" min="1" max="65535">
+                <label>Puerto IPv4</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="server_port_v6" value="{{ config.server_port_v6 }}" min="1" max="65535">
+                <label>Puerto IPv6</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input config-field" type="checkbox" id="online_mode" {% if config.online_mode %}checked{% endif %}>
+                <label class="form-check-label" for="online_mode">Modo online (Xbox Live)</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input config-field" type="checkbox" id="enable_lan_visibility" {% if config.enable_lan_visibility %}checked{% endif %}>
+                <label class="form-check-label" for="enable_lan_visibility">Visible en LAN</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input config-field" type="checkbox" id="enable_bds_v6bind_fix" {% if config.enable_bds_v6bind_fix %}checked{% endif %}>
+                <label class="form-check-label" for="enable_bds_v6bind_fix">Fix IPv6 (mismo puerto)</label>
+            </div>
+        </div>
+    </div>
+</div>

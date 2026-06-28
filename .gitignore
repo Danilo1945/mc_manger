@@ -1,0 +1,9 @@
+*.pyc
+__pycache__/
+*.sqlite3
+*.db
+media/
+staticfiles/
+.env
+backups/
+data/

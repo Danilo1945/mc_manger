@@ -1,0 +1,17 @@
+<div class="tab-pane fade" id="tab-packs">
+    <div class="row g-3">
+        <div class="col-12">
+            <div class="form-floating">
+                <input type="text" class="form-control config-field" id="mc_pack" value="{{ config.mc_pack }}" placeholder="/path/to/pack.mcpack">
+                <label>Ruta del pack (MC_PACK)</label>
+            </div>
+            <div class="form-text">Ruta dentro del contenedor a un .mcpack, .mcaddon, .mcworld o directorio</div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input class="form-check-input config-field" type="checkbox" id="texturepack_required" {% if config.texturepack_required %}checked{% endif %}>
+                <label class="form-check-label" for="texturepack_required">Texture pack obligatorio</label>
+            </div>
+        </div>
+    </div>
+</div>

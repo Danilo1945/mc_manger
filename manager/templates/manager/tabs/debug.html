@@ -1,0 +1,40 @@
+<div class="tab-pane fade" id="tab-debug">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input config-field" type="checkbox" id="script_watchdog_enable" {% if config.script_watchdog_enable %}checked{% endif %}>
+                <label class="form-check-label" for="script_watchdog_enable">Watchdog habilitado</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="script_watchdog_hang_threshold" value="{{ config.script_watchdog_hang_threshold }}" min="3000" max="20000">
+                <label>Hang threshold (ms)</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="script_watchdog_spike_threshold" value="{{ config.script_watchdog_spike_threshold }}" min="50" max="500">
+                <label>Spike threshold (ms)</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="script_watchdog_slow_threshold" value="{{ config.script_watchdog_slow_threshold }}" min="5" max="50">
+                <label>Slow threshold (ms)</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="script_watchdog_memory_warning" value="{{ config.script_watchdog_memory_warning }}" min="0" max="2000">
+                <label>Warning memoria (MB)</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="script_watchdog_memory_limit" value="{{ config.script_watchdog_memory_limit }}" min="0" max="2000">
+                <label>Límite memoria (MB)</label>
+            </div>
+        </div>
+    </div>
+</div>

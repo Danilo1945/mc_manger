@@ -1,0 +1,26 @@
+<div class="card border-0 shadow-sm mb-4" id="section-store" style="display: none;">
+    <div class="card-header bg-transparent border-0 pt-4 pb-0">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+            <div>
+                <h4 class="mb-0"><i class="bi bi-shop me-2 text-success"></i>Tienda de Complementos</h4>
+                <p class="text-secondary small mb-0 mt-1">Explora y descarga mundos, mods y texturas gratis para tu servidor Bedrock.</p>
+            </div>
+            
+            <div class="btn-group btn-group-sm" role="group" aria-label="Filters">
+                <button type="button" class="btn btn-outline-success active" onclick="filterStore('all', this)">Todos</button>
+                <button type="button" class="btn btn-outline-success" onclick="filterStore('world', this)">Mundos</button>
+                <button type="button" class="btn btn-outline-success" onclick="filterStore('behavior', this)">Mods (Behavior)</button>
+                <button type="button" class="btn btn-outline-success" onclick="filterStore('resource', this)">Texturas (Resource)</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card-body">
+        <div id="storeItemsList" class="row g-3">
+            <div class="col-12 text-center text-secondary py-5">
+                <div class="spinner-border text-success mb-3" role="status"></div>
+                <p>Cargando catálogo de la tienda...</p>
+            </div>
+        </div>
+    </div>
+</div>

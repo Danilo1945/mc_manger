@@ -1,0 +1,195 @@
+{% extends 'manager/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="server-hero card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h3 class="mb-1 fw-bold">{{ config.server_name|default:"Mi Servidor" }}</h3>
+                <p class="text-secondary mb-0">
+                    <span class="badge bg-secondary" id="statusText"><i class="bi bi-circle"></i> Cargando...</span>
+                    <span class="mx-2">|</span>
+                    <i class="bi bi-people me-1"></i><span id="playerCount">0</span>/{{ config.max_players }}
+                    <span class="mx-2">|</span>
+                    <i class="bi bi-controller me-1"></i>{{ config.gamemode|title }}
+                </p>
+            </div>
+            <div class="col-md-5 mt-3 mt-md-0">
+                <div class="d-flex gap-2 justify-content-md-end">
+                    <button class="btn btn-success btn-lg" id="btnStart" onclick="serverAction('start')">
+                        <i class="bi bi-play-fill me-1"></i>Iniciar
+                    </button>
+                    <button class="btn btn-warning btn-lg" id="btnStop" onclick="serverAction('stop')">
+                        <i class="bi bi-stop-fill me-1"></i>Detener
+                    </button>
+                    <button class="btn btn-info btn-lg" id="btnRestart" onclick="serverAction('restart')">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Reiniciar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vista general del Dashboard: estadísticas de rendimiento y mini-consola -->
+<div class="card border-0 shadow-sm mb-4" id="section-dashboard">
+    <div class="card-body">
+        <div class="row g-4">
+            <!-- CPU Gauge -->
+            <div class="col-md-4">
+                <div class="p-3 border rounded text-center h-100 bg-body-tertiary shadow-sm">
+                    <h6 class="text-secondary mb-3"><i class="bi bi-cpu me-1 text-success"></i>Uso de CPU</h6>
+                    <div class="position-relative d-inline-block">
+                        <h2 class="mb-0 fw-bold" id="dashboardCpu">0.0%</h2>
+                    </div>
+                    <div class="progress mt-3" style="height: 6px;">
+                        <div id="dashboardCpuBar" class="progress-bar bg-success" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- RAM Gauge -->
+            <div class="col-md-4">
+                <div class="p-3 border rounded text-center h-100 bg-body-tertiary shadow-sm">
+                    <h6 class="text-secondary mb-3"><i class="bi bi-memory me-1 text-info"></i>Memoria RAM</h6>
+                    <div class="position-relative d-inline-block">
+                        <h2 class="mb-0 fw-bold" id="dashboardRam">0.0%</h2>
+                        <small class="text-secondary" id="dashboardRamBytes">0 MB / 0 MB</small>
+                    </div>
+                    <div class="progress mt-3" style="height: 6px;">
+                        <div id="dashboardRamBar" class="progress-bar bg-info" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Server Details -->
+            <div class="col-md-4">
+                <div class="p-3 border rounded h-100 bg-body-tertiary shadow-sm">
+                    <h6 class="text-secondary mb-3"><i class="bi bi-info-circle me-1 text-warning"></i>Detalles del Servidor</h6>
+                    <ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+                        <li class="mb-2 d-flex justify-content-between">
+                            <span class="text-secondary">Mundo Activo:</span>
+                            <span class="fw-semibold text-truncate ms-2" id="dashboardActiveWorld">{{ config.level_name|default:"-" }}</span>
+                        </li>
+                        <li class="mb-2 d-flex justify-content-between">
+                            <span class="text-secondary">Puerto:</span>
+                            <span class="fw-semibold" id="dashboardPort">{{ config.server_port|default:"19132" }}</span>
+                        </li>
+                        <li class="mb-2 d-flex justify-content-between">
+                            <span class="text-secondary">Versión:</span>
+                            <span class="badge bg-secondary" id="dashboardVersion">{{ config.version|default:"LATEST" }}</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span class="text-secondary">Jugadores:</span>
+                            <span class="fw-semibold"><span id="dashboardPlayers">0</span> / {{ config.max_players|default:"10" }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Live Console Widget / Quick Logs -->
+        <div class="mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="mb-0 text-secondary"><i class="bi bi-terminal me-1"></i>Actividad Reciente</h6>
+                <a href="#" class="text-decoration-none small text-success" id="btnGoToConsole">Ver Consola Completa →</a>
+            </div>
+            <div class="console-box bg-dark text-light p-3 rounded font-monospace" id="dashboardLogs" style="height: 150px; overflow-y: auto; font-size: 0.85rem;">
+                <div class="text-secondary">Cargando actividad reciente...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4" id="section-config" style="display: none;">
+    <div class="card-body">
+        <nav class="nav nav-tabs nav-fill mb-3" id="configTabs" role="tablist">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-general">
+                <i class="bi bi-info-circle me-1"></i>General
+            </button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-gameplay">
+                <i class="bi bi-controller me-1"></i>Gameplay
+            </button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-network">
+                <i class="bi bi-wifi me-1"></i>Red
+            </button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-players">
+                <i class="bi bi-people me-1"></i>Jugadores
+            </button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-performance">
+                <i class="bi bi-speedometer me-1"></i>Rendimiento
+            </button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-anticheat">
+                <i class="bi bi-shield me-1"></i>Anti-Cheat
+            </button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-packs">
+                <i class="bi bi-box me-1"></i>Packs
+            </button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-debug">
+                <i class="bi bi-bug me-1"></i>Debug
+            </button>
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-advanced">
+                <i class="bi bi-gear-wide me-1"></i>Avanzado
+            </button>
+        </nav>
+
+        <div class="tab-content" id="configTabContent">
+            {% include 'manager/tabs/general.html' %}
+            {% include 'manager/tabs/gameplay.html' %}
+            {% include 'manager/tabs/network.html' %}
+            {% include 'manager/tabs/players.html' %}
+            {% include 'manager/tabs/performance.html' %}
+            {% include 'manager/tabs/anticheat.html' %}
+            {% include 'manager/tabs/packs.html' %}
+            {% include 'manager/tabs/debug.html' %}
+            {% include 'manager/tabs/advanced.html' %}
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button class="btn btn-success" onclick="saveConfig()">
+                <i class="bi bi-floppy me-1"></i>Guardar configuración
+            </button>
+            <button class="btn btn-outline-info" onclick="previewCompose()">
+                <i class="bi bi-file-text me-1"></i>Vista previa docker-compose
+            </button>
+        </div>
+    </div>
+</div>
+
+{% include 'manager/tabs/worlds_content.html' %}
+{% include 'manager/tabs/backups_content.html' %}
+{% include 'manager/tabs/console_content.html' %}
+{% include 'manager/tabs/files_content.html' %}
+{% include 'manager/tabs/addons_content.html' %}
+{% include 'manager/tabs/store_content.html' %}
+
+<div class="modal fade" id="composeModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-file-text me-2"></i>docker-compose.yml</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <pre class="bg-dark text-light p-3 rounded" id="composePreview" style="max-height: 60vh; overflow-y: auto;"></pre>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="copyCompose()">
+                    <i class="bi bi-clipboard me-1"></i>Copiar
+                </button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'manager/js/console.js' %}"></script>
+<script src="{% static 'manager/js/worlds.js' %}"></script>
+<script src="{% static 'manager/js/backups.js' %}"></script>
+<script src="{% static 'manager/js/files.js' %}"></script>
+<script src="{% static 'manager/js/addons.js' %}"></script>
+<script src="{% static 'manager/js/store.js' %}"></script>
+{% endblock %}

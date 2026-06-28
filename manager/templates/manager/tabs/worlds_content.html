@@ -1,0 +1,43 @@
+<div class="card border-0 shadow-sm mb-4" id="section-worlds" style="display: none;">
+    <div class="card-header bg-transparent border-0 pt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-globe me-2"></i>Gestión de Mundos</h4>
+            <label class="btn btn-success btn-sm">
+                <i class="bi bi-upload me-1"></i>Subir mundo
+                <input type="file" id="worldFileInput" class="d-none" accept=".zip,.mcworld,.mctemplate,.mcaddon">
+            </label>
+        </div>
+    </div>
+    <div class="card-body">
+        <div id="worldsList" class="row g-3">
+            <div class="col-12 text-center text-secondary py-5">
+                <i class="bi bi-globe display-4 d-block mb-3"></i>
+                <p>Cargando mundos...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="worldUploadModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Subir mundo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Archivo (.mcworld, .zip, .mctemplate)</label>
+                    <input type="file" class="form-control" id="worldUploadInput" accept=".zip,.mcworld,.mctemplate,.mcaddon">
+                </div>
+                <div class="progress d-none" id="worldUploadProgress">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="uploadWorld()">Subir</button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

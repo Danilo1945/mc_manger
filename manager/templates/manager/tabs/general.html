@@ -1,0 +1,53 @@
+<div class="tab-pane fade show active" id="tab-general">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="form-floating">
+                <input type="text" class="form-control config-field" id="server_name" value="{{ config.server_name }}" placeholder="Server Name">
+                <label>Nombre del servidor</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-floating">
+                <select class="form-select config-field" id="version">
+                    <option value="LATEST" {% if config.version == 'LATEST' %}selected{% endif %}>LATEST</option>
+                    <option value="PREVIEW" {% if config.version == 'PREVIEW' %}selected{% endif %}>PREVIEW</option>
+                    <option value="EXISTING" {% if config.version == 'EXISTING' %}selected{% endif %}>EXISTING</option>
+                </select>
+                <label>Versión</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-floating">
+                <input type="text" class="form-control config-field" id="tz" value="{{ config.tz }}" placeholder="TZ">
+                <label>Zona horaria</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating">
+                <input type="text" class="form-control config-field" id="level_name" value="{{ config.level_name }}" placeholder="Level Name">
+                <label>Nombre del mundo</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating">
+                <input type="text" class="form-control config-field" id="level_seed" value="{{ config.level_seed }}" placeholder="Seed">
+                <label>Semilla (opcional)</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating">
+                <select class="form-select config-field" id="level_type">
+                    <option value="default" {% if config.level_type == 'default' %}selected{% endif %}>Default</option>
+                    <option value="flat" {% if config.level_type == 'flat' %}selected{% endif %}>Flat</option>
+                </select>
+                <label>Tipo de mundo</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input config-field" type="checkbox" id="eula" {% if config.eula %}checked{% endif %}>
+                <label class="form-check-label" for="eula">Aceptar EULA</label>
+            </div>
+        </div>
+    </div>
+</div>

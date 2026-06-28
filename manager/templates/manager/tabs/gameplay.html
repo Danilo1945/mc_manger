@@ -1,0 +1,35 @@
+<div class="tab-pane fade" id="tab-gameplay">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="form-floating">
+                <select class="form-select config-field" id="gamemode">
+                    <option value="survival" {% if config.gamemode == 'survival' %}selected{% endif %}>Survival</option>
+                    <option value="creative" {% if config.gamemode == 'creative' %}selected{% endif %}>Creative</option>
+                    <option value="adventure" {% if config.gamemode == 'adventure' %}selected{% endif %}>Adventure</option>
+                </select>
+                <label>Modo de juego</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <select class="form-select config-field" id="difficulty">
+                    <option value="peaceful" {% if config.difficulty == 'peaceful' %}selected{% endif %}>Pacífico</option>
+                    <option value="easy" {% if config.difficulty == 'easy' %}selected{% endif %}>Fácil</option>
+                    <option value="normal" {% if config.difficulty == 'normal' %}selected{% endif %}>Normal</option>
+                    <option value="hard" {% if config.difficulty == 'hard' %}selected{% endif %}>Difícil</option>
+                </select>
+                <label>Dificultad</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input config-field" type="checkbox" id="allow_cheats" {% if config.allow_cheats %}checked{% endif %}>
+                <label class="form-check-label" for="allow_cheats">Permitir comandos</label>
+            </div>
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input config-field" type="checkbox" id="force_gamemode" {% if config.force_gamemode %}checked{% endif %}>
+                <label class="form-check-label" for="force_gamemode">Forzar modo de juego</label>
+            </div>
+        </div>
+    </div>
+</div>

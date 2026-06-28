@@ -1,0 +1,43 @@
+<div class="tab-pane fade" id="tab-performance">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="view_distance" value="{{ config.view_distance }}" min="5" max="96">
+                <label>Distancia de visión</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="tick_distance" value="{{ config.tick_distance }}" min="4" max="12">
+                <label>Distancia de ticks</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="max_threads" value="{{ config.max_threads }}" min="1" max="64">
+                <label>Máx. hilos</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="compression_threshold" value="{{ config.compression_threshold }}" min="0" max="65535">
+                <label>Umbral de compresión</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <select class="form-select config-field" id="compression_algorithm">
+                    <option value="zlib" {% if config.compression_algorithm == 'zlib' %}selected{% endif %}>Zlib</option>
+                    <option value="snappy" {% if config.compression_algorithm == 'snappy' %}selected{% endif %}>Snappy</option>
+                </select>
+                <label>Algoritmo de compresión</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input config-field" type="checkbox" id="client_side_chunk_generation_enabled" {% if config.client_side_chunk_generation_enabled %}checked{% endif %}>
+                <label class="form-check-label" for="client_side_chunk_generation_enabled">Generación de chunks del cliente</label>
+            </div>
+        </div>
+    </div>
+</div>

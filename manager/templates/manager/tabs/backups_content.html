@@ -1,0 +1,64 @@
+<div class="card border-0 shadow-sm mb-4" id="section-backups" style="display: none;">
+    <div class="card-header bg-transparent border-0 pt-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-archive me-2"></i>Gestión de Backups</h4>
+            <div class="dropdown">
+                <button class="btn btn-success btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                    <i class="bi bi-plus-circle me-1"></i>Crear backup
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" onclick="createBackup('full')">
+                        <i class="bi bi-folder me-2"></i>Completo (data + config)
+                    </a></li>
+                    <li><a class="dropdown-item" href="#" onclick="createBackup('worlds')">
+                        <i class="bi bi-globe me-2"></i>Solo mundos
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle" id="backupsTable">
+                <thead>
+                    <tr>
+                        <th>Archivo</th>
+                        <th>Tipo</th>
+                        <th>Tamaño</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="backupsBody">
+                    <tr>
+                        <td colspan="5" class="text-center text-secondary py-4">
+                            <i class="bi bi-archive display-6 d-block mb-2"></i>
+                            Cargando backups...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="restoreModal" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title"><i class="bi bi-exclamation-triangle text-warning me-2"></i>Restaurar backup</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>El servidor se detendrá automáticamente antes de restaurar y se reiniciará al finalizar.</p>
+                <p class="fw-bold mb-0" id="restoreFileName"></p>
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button class="btn btn-danger" id="confirmRestoreBtn" onclick="restoreBackup()">
+                    <i class="bi bi-check-lg me-1"></i>Sí, restaurar
+                </button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="tab-pane fade" id="tab-players">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="max_players" value="{{ config.max_players }}" min="1" max="100">
+                <label>Máx. jugadores</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="player_idle_timeout" value="{{ config.player_idle_timeout }}" min="0">
+                <label>Timeout inactivos (min)</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <select class="form-select config-field" id="default_player_permission_level">
+                    <option value="visitor" {% if config.default_player_permission_level == 'visitor' %}selected{% endif %}>Visitante</option>
+                    <option value="member" {% if config.default_player_permission_level == 'member' %}selected{% endif %}>Miembro</option>
+                    <option value="operator" {% if config.default_player_permission_level == 'operator' %}selected{% endif %}>Operador</option>
+                </select>
+                <label>Permiso por defecto</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <label class="form-label fw-semibold">Operadores (OPS) — XUID o gamertag</label>
+            <textarea class="form-control config-field font-monospace" id="ops" rows="2">{{ config.ops }}</textarea>
+        </div>
+        <div class="col-12">
+            <label class="form-label fw-semibold">Miembros</label>
+            <textarea class="form-control config-field font-monospace" id="members" rows="2">{{ config.members }}</textarea>
+        </div>
+        <div class="col-12">
+            <label class="form-label fw-semibold">Visitantes</label>
+            <textarea class="form-control config-field font-monospace" id="visitors" rows="2">{{ config.visitors }}</textarea>
+        </div>
+        <div class="col-12">
+            <label class="form-label fw-semibold">Allow List (usuario:xuid)</label>
+            <textarea class="form-control config-field font-monospace" id="allow_list_users" rows="2">{{ config.allow_list_users }}</textarea>
+        </div>
+    </div>
+</div>

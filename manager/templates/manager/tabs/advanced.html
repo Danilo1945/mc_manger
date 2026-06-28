@@ -1,0 +1,63 @@
+<div class="tab-pane fade" id="tab-advanced">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input config-field" type="checkbox" id="enable_ssh" {% if config.enable_ssh %}checked{% endif %}>
+                <label class="form-check-label" for="enable_ssh">SSH (puerto 2222)</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input config-field" type="checkbox" id="content_log_file_enabled" {% if config.content_log_file_enabled %}checked{% endif %}>
+                <label class="form-check-label" for="content_log_file_enabled">Log a archivo</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input config-field" type="checkbox" id="content_log_console_output_enabled" {% if config.content_log_console_output_enabled %}checked{% endif %}>
+                <label class="form-check-label" for="content_log_console_output_enabled">Log a consola</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <select class="form-select config-field" id="content_log_level">
+                    <option value="error" {% if config.content_log_level == 'error' %}selected{% endif %}>Error</option>
+                    <option value="warning" {% if config.content_log_level == 'warning' %}selected{% endif %}>Warning</option>
+                    <option value="info" {% if config.content_log_level == 'info' %}selected{% endif %}>Info</option>
+                    <option value="verbose" {% if config.content_log_level == 'verbose' %}selected{% endif %}>Verbose</option>
+                </select>
+                <label>Nivel de log</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input config-field" type="checkbox" id="disable_custom_skins" {% if config.disable_custom_skins %}checked{% endif %}>
+                <label class="form-check-label" for="disable_custom_skins">Deshabilitar skins</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-check form-switch mt-2">
+                <input class="form-check-input config-field" type="checkbox" id="block_network_ids_are_hashes" {% if config.block_network_ids_are_hashes %}checked{% endif %}>
+                <label class="form-check-label" for="block_network_ids_are_hashes">Block IDs como hash</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="stop_server_announce_delay" value="{{ config.stop_server_announce_delay }}" min="0">
+                <label>Delay de parada (seg)</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="uid" value="{{ config.uid|default:'' }}" placeholder="UID">
+                <label>User ID</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-floating">
+                <input type="number" class="form-control config-field" id="gid" value="{{ config.gid|default:'' }}" placeholder="GID">
+                <label>Group ID</label>
+            </div>
+        </div>
+    </div>
+</div>
